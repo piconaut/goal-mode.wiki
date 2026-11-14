@@ -1,0 +1,18 @@
+## Capacity and cost chain audit
+
+Audit GOAL MODE's capacity and software-cost chain end to end and write docs/capacity-design.md: the counterpart of docs/wlm-design.md and docs/rca-design.md for the other half of the game. Read both of those first. They are the model for method, depth, citation style, repro naming (R-n, S-n, C-n), and how findings become BACKLOG entries.
+
+Scope: how CPU goes from hardware to the bill. That covers PR/SM (LPAR weights, logical CPs, polarity, HiperDispatch, entitlement), the dispatcher's CP and zIIP pools (zIIP overflow, IIPHONORPRIORITY), every capping mechanism the sim has (defined capacity and soft capping, group capacity, absolute capping if present, WLM resource-group caps, discretionary capping), the four-hour rolling average, and the MLC/TFP bill (src/game finance, estimateMonth). Code starts at SPEC §5.3, §5.4 and §5.11, src/sim/hw, src/sim/zos/dispatcher.ts, the capping stages in src/sim/core/tick/, and the finance code in src/game. Find the rest yourself.
+
+Why: this chain was built one realism fix at a time, as WLM was. The WLM audit found that most defects were interactions between steps that were each defensible alone. Nobody has checked this chain as a whole. docs/wlm-design.md explicitly put "capping by defined capacity" out of scope, and WLM has just been rebuilt (WT-04 … WT-16), so capping × WLM interactions are unexamined. Settle, or sharpen, the related open questions in PROGRESS.md: zIIP seconds not normalised in period switching, and whether a zIIP shortage is capacity or policy.
+
+Method: check every claim about real behaviour against IBM books with the zos-docs skill (clone piconaut/ibm-zos-books if it isn't present). Cite book and PDF page. Where the books don't answer a question, use web search: prefer IBM docs and Redbooks, then established practitioners (Watson & Walker, IntelliMagic, Peter Enrico, Colin Paice, SHARE handouts). Cite each source with its URL and access date, and label its tier as docs/wlm-design.md does. Mark anything you still couldn't verify as unverified. Don't fill gaps from memory. Check docs/research.md before researching, and add a row for each fact you settle. Reproduce each finding with the existing tools (npm run repro, play, inspect, lab, mon3, finance, capacity), or give the smallest input that shows it by code reading. Prefer drastic A/B cases (defined capacity far below demand, a group cap across LPARs with very different weights, a resource-group cap on the STC classes that hold Db2) that make the mechanics visible.
+
+Deliverable, as one PR into dev following .github/pull_request_template.md:
+- docs/capacity-design.md: scope and sources; the sim as audited, step by step; what IBM documents for each step; numbered findings, each with a repro, severity and whether it moves balance; one target model; and a decisions section with your recommendation for each question I need to answer.
+- A new BACKLOG.md list `capacity-truth` with scoped entries following the rules at the top of BACKLOG.md. Entries that need my decision get `blocked: user` and name the section to decide on. Order them so that report-only and scoring-only changes come first.
+- PROGRESS.md: a short section pointing at the doc. Add new open questions there.
+
+Don't change sim behaviour in this PR. The point is a design that Opus and Sonnet sessions can implement entry by entry over the coming weeks, so make every entry self-contained enough for that.
+
+After opening the PR, unsubscribe from it.
