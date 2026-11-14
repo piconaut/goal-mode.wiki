@@ -1,3 +1,5 @@
+_Used for: [PR #259](https://github.com/piconaut/goal-mode/pull/259)_
+
 # Brief: RCA judging and incident truth — audit, model, and D1 design
 
 You are working in the GOAL MODE repository (piconaut/goal-mode, branch from dev). Read CLAUDE.md first and
