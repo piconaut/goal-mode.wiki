@@ -1,3 +1,5 @@
+_Used for: [PR #265](https://github.com/piconaut/goal-mode/pull/265)_
+
 # Task: WLM policy adjustment, audit and target design (design only)
 
 GOAL MODE is a z/OS performance and capacity roguelike (read CLAUDE.md, then SPEC §5.4–5.5, §16–18).
