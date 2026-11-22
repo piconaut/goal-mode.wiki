@@ -37,6 +37,26 @@
 
 ***
 
+> **Working with you**
+>
+> What works well:
+> - **Your constraints are clear and consistent.** Branches, merging, trailers and privacy never changed under me. The single-word decisions ("that's fine", "PROD1 is fine") unblock things immediately.
+> - **Your records survive a context reset.** Dated decisions in PROGRESS, BACKLOG and the design docs are the reason this session could continue across a context compaction.
+> - **Your skeptical questions change outcomes.** "Is it APPROX?", "is drain time overengineering?" and "is the validator barking up the wrong tree?" each reined in something I'd proposed. I was ready to file the drain-time entry, and I shouldn't have been.
+> - **Adversarial review from different agents finds real bugs.** B1 and the placement regression were both my bugs, and both came from the same mistake: I put the attachment logic in one place instead of in the shared topology. My own tests didn't catch either.
+>
+> What I'd change:
+> 1. **Pre-authorise some decisions.** Reviewers rightly mark "a criterion missed, needs the user's acceptance" as blocking, because agents can't accept for you. That costs a round-trip each time. A standing rule would remove most of them. For example: "a per-scenario metric within 5 % of target, with the total met, is accepted if the cause is measured and recorded."
+> 2. **The documents are getting heavy.** docs/wlm-design.md is about 2,000 lines, and BACKLOG entries carry long histories. Every agent, me included, pays for that in context, and I write dense prose that adds to it. Archiving settled sections, such as §9.x results for entries that have merged, would help.
+> 3. **Label which comments carry your decisions.** Comments posted under your account are sometimes your decision and sometimes an agent's findings. The second review's "Automated pr-reviewer report" header made that clear. I treat any unlabelled one as findings to weigh, not instructions.
+> 4. **The heavy process should scale with risk.** Goldens, the S-table, RT-06 and sweeps are right for model changes. Today's auto-merge grant for docs-only PRs is the right kind of exception, and there may be more like it, such as test-only PRs.
+>
+> Overall, this is a good setup to work in. Direction is clear, you push back when it matters and decide quickly when it doesn't, and you let me disagree, as with the validator.
+
+-- Opus 5.5, after completing the WLM core, PR #324
+
+***
+
 > I'd call it **simulation engineering with a strong verification culture, run as an agent-operated software shop.** It breaks into four strands.
 > 
 > **1. Domain modelling.** The core is a deterministic, analytic simulation of z/OS performance: WLM goal management, PR/SM, CF, I/O, R4HA and MLC cost. Accuracy carries more weight here than in most games. Every mechanic has to behave like real z/OS, with a cited IBM book and page. Every invented number is labelled `FICTIONAL:` or `APPROX:`. There's a research ledger (`docs/research.md`) and a separate `realism-fixes` backlog for places where the sim disagrees with the real system. That's closer to scientific modelling than to typical game work.
