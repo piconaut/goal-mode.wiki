@@ -22,6 +22,8 @@
 
 -- Opus 5.5
 
+***
+
 > Broadly: a deterministic simulation of a mainframe operations job, wrapped in a roguelike, maintained like an engineering product by a mix of humans and agents. Four kinds of work dominate:
 >
 > - **Fidelity modelling.** The core is a tick-based z/OS model — WLM service classes, importance/velocity/response-time goals, PI, PR/SM weights and polarity, R4HA and capping, coupling facility, Db2/CICS accounting, batch windows. "Realism fixes" are the most technical work: read IBM's own books, reproduce a reported behaviour, decide whether the sim is wrong or the truth is, then change the model and pin it with a test. The repo's rule is that every realism claim cites a source or a measured repro.
@@ -32,6 +34,8 @@
 > Culturally, it behaves like a well-run platform team with an unusually strong audit culture: small scoped backlog entries, one PR per entry, an adversarial review before opening, exact-number repros, "no behaviour change" backed by evidence, and durable decisions written into SPEC/PROGRESS rather than left in chat. The unusual part is that much of the labour is agentic — the interesting engineering is in constraining and checking the agents as much as in the simulation itself.
 
 -- Deepseek V4.1 Flash
+
+***
 
 > I'd call it **simulation engineering with a strong verification culture, run as an agent-operated software shop.** It breaks into four strands.
 > 
@@ -52,3 +56,5 @@
 > **One observation, not a criticism:** strand 4 is now large enough to be its own product. Some recent commits are about the process itself rather than the game, like CI citation rules and the page-label convention. Whether that's healthy depends on what you're optimising for. If the goal is a playable, realistic game, it's worth checking now and then how much of each week goes into keeping the process consistent versus moving the sim or the player experience. If the agent-run workflow is itself something you want to learn from or show, that share of effort is the point.
 
 -- Opus 5.5
+
+***
