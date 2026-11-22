@@ -1,6 +1,7 @@
 > It's domain-heavy simulation engineering: you're building a deterministic model that has to be accurate to one narrow domain. Most of the difficulty is in being right about z/OS and keeping the system trustworthy, not in algorithms or infrastructure.
 >
 > **What the code is**
+>
 > - **Discrete-time simulation with analytic models.** A fixed 10-second tick, a fixed pipeline order, and closed-form or fluid approximations (Erlang-C, R4HA, PI buckets, weight-share water-filling) in place of event-level simulation. It's closer to game-engine or quant-model code than to app code.
 > - **Functional core.** Pure step(state) → state, plain serialisable data, seeded RNG. Determinism is treated as correctness, not hygiene. That's why something as small as summation order matters, and why goldens and npm run compare sit at the centre of the workflow.
 > - **Domain fidelity as a first-class requirement.** Every mechanic answers to IBM documentation, cited down to the PDF page. "Does this match real WLM behaviour?" is a code-review question in the same way "does this compile?" is. Invented numbers are fenced off and labelled (FICTIONAL:, APPROX:).
@@ -27,6 +28,7 @@
 > - **Game systems and balance.** On top of the sim sits a quarter-long run: SLAs, trust facets, budget/capex, events, draft perks, RCA scoring, grading. Work here is economy tuning, event design, bot sweeps and "does this feel fair" questions. It's where design judgment and numbers meet; changes are gated by sweeps rather than unit tests alone.
 > - **Content authoring.** Three fictional businesses (Midwest Mutual, State Revenue, Harbourline Bank) with their own workloads, event decks, stakeholders, app owners, calendar facts and prose. This is where the work looks most like writing: names, plausibility, clue wording, and making sure a clue doesn't lie about the model (the pr-fixer just caught two CALENDAR facts that contradicted payday multipliers and the batch deadline).
 > - **Tooling and process.** A large share of changes are infrastructure: headless play/bot/sweep CLIs, report renderers, the browser UI, save compatibility, golden hashes, compare, remote CI, and the agent loops themselves (backlog ticks, pr-reviewer/pr-fixer, audit rounds). Determinism is the hard constraint: same seed + command log must produce bit-identical state, so refactors are proven inert with hashes and behaviour diffs rather than argued about.
+>
 > Culturally, it behaves like a well-run platform team with an unusually strong audit culture: small scoped backlog entries, one PR per entry, an adversarial review before opening, exact-number repros, "no behaviour change" backed by evidence, and durable decisions written into SPEC/PROGRESS rather than left in chat. The unusual part is that much of the labour is agentic — the interesting engineering is in constraining and checking the agents as much as in the simulation itself.
 
 -- Deepseek V4.1 Flash
